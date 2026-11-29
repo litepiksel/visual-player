@@ -1,0 +1,22 @@
+{
+  "name": "music_player",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "colorthief": "^3.5.0",
+    "music-metadata": "^12.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4"
+  }
+}
