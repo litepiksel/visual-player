@@ -142,3 +142,184 @@ body {
     width: 100%;
     cursor: pointer;
 }
+
+
+
+/* PLAYER TYPOGRAPHY*/
+
+
+#music-player {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#song-title {
+    padding: 10px 0;
+    margin-top: 5px;
+    font-size: 30px;
+    font-weight: 400;
+    text-align: center;
+}
+
+#song-artist {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+#song-album {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+
+
+/* SONG UPLOAD  */
+
+
+#song-input {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+#song-input input {
+    max-width: 100%;
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+}
+
+#song-input input::file-selector-button {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#song-input input::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+#song-input p {
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+
+
+/* TIMELINE*/
+
+
+#timeline {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#timeline span {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+
+#seek-bar,
+#volume-slider {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 5px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.35);
+    outline: none;
+    cursor: pointer;
+}
+
+#seek-bar {
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+/* VOLUME CONTROL*/
+
+
+#volume-control {
+    width: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+#volume-control i {
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+#volume-slider {
+    flex: 1;
+}
+
+
+
+/* RANGE SLIDER */
+
+
+#seek-bar::-webkit-slider-thumb,
+#volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4385ff;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+#seek-bar::-moz-range-thumb,
+#volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: #4385ff;
+    cursor: pointer;
+}
+
+#seek-bar::-webkit-slider-thumb:hover,
+#volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+
+
+@media (max-width: 550px) {
+    #music-player {
+        width: 90%;
+        padding: 20px;
+        margin: 40px auto;
+    }
+
+    #album-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    #controls {
+        gap: 50px;
+    }
+}

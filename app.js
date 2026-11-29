@@ -17,7 +17,7 @@ let currenttime = document.querySelector("#current-time");
 let duration = document.querySelector("#duration");
 let volumeslider = document.querySelector("#volume-slider");
 
-let benergyslider = document.querySelector("#benergy-slider");
+
 
 let benergyMultiplier = 1;
 
@@ -136,10 +136,7 @@ async function loadSong(song) {
         songalbum.textContent = "Unknown Album";
     }
 
-    audio.addEventListener("loadedmetadata", function() {
-        seekbar.max = audio.duration;
-        duration.textContent = formatTime(audio.duration);
-    });
+    
 
     console.log(song);
     console.log(songurl);
@@ -202,9 +199,20 @@ setInterval(function() {
 },100);
 
 audio.addEventListener("timeupdate", function() {
+    seekbar.max = audio.duration;
     seekbar.value = audio.currentTime;
+
     currenttime.textContent = formatTime(audio.currentTime);
 });
+function updateDuration() {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        seekbar.max = audio.duration;
+        duration.textContent = formatTime(audio.duration);
+    }
+}
+
+audio.addEventListener("loadedmetadata", updateDuration);
+audio.addEventListener("durationchange", updateDuration);
 
 seekbar.addEventListener("input", function() {
     audio.currentTime = seekbar.value;
@@ -235,6 +243,31 @@ audio.addEventListener("ended", function() {
     console.log(audio.src);
 });
 
-benergyslider.addEventListener("input", function() {
-    benergyMultiplier = Number(benergyslider.value);
-});
+
+
+async function loadDefaultSong() {
+    try {
+        let response = await fetch("/media/Falling%20Slow.flac");
+
+        if (!response.ok) {
+            throw new Error("Could not find Falling Slow.flac");
+        }
+
+        let blob = await response.blob();
+
+        let song = new File(
+            [blob],
+            "Falling Slow.flac",
+            { type: "audio/flac" }
+        );
+
+        await loadSong(song);
+
+        console.log("Default song loaded successfully");
+    }
+    catch (error) {
+        console.error("Default song loading failed:", error);
+    }
+}
+
+loadDefaultSong();
