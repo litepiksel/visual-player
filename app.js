@@ -1,4 +1,5 @@
 import { parseBlob } from "music-metadata";
+import { getColorSync } from "colorthief";
 
 let playbutton = document.querySelector("#play");
 let playicon = document.querySelector("#play i");
@@ -16,7 +17,9 @@ let seekbar = document.querySelector("#seek-bar");
 let currenttime = document.querySelector("#current-time");
 let duration = document.querySelector("#duration");
 let volumeslider = document.querySelector("#volume-slider");
+let repeatbutton = document.querySelector("#repeat");
 
+let player = document.querySelector("#music-player");
 
 
 let benergyMultiplier = 1;
@@ -27,8 +30,13 @@ let artworkurl;
 let audioContext = new AudioContext();
 let source = audioContext.createMediaElementSource(audio);
 let analyser = audioContext.createAnalyser();
+let volumeGain = audioContext.createGain();
+
 source.connect(analyser);
-analyser.connect(audioContext.destination);
+analyser.connect(volumeGain);
+volumeGain.connect(audioContext.destination);
+
+audio.volume = 1;
 
 let frequencyData = new Uint8Array(analyser.frequencyBinCount);
 
@@ -87,6 +95,35 @@ function getAverage(data, start, end) {
     return total / (end - start);
 }
 
+function applyFallbackAccent() {
+    player.style.setProperty("--accent-color", "rgb(145, 145, 145)");
+}
+
+function updateAccentColor() {
+    if (!albumcover.complete || albumcover.naturalWidth === 0) {
+        console.log("Artwork is not loaded");
+        applyFallbackAccent();
+        return;
+    }
+
+    try {
+        let color = getColorSync(albumcover);
+
+        if (!color) {
+            throw new Error("No color was extracted");
+        }
+
+        let accent = color.css();
+
+        player.style.setProperty("--accent-color", accent);
+
+        console.log("Extracted accent color:", accent);
+    }
+    catch (error) {
+        console.error("Color extraction failed:", error);
+        applyFallbackAccent();
+    }
+}
 
 async function loadSong(song) {
     if (!song || !song.type.startsWith("audio/")) {
@@ -118,8 +155,28 @@ async function loadSong(song) {
             });
 
             artworkurl = URL.createObjectURL(artworkblob);
+
+            // Wait for the artwork to finish loading
+            albumcover.onload = updateAccentColor;
+
             albumcover.src = artworkurl;
-            document.querySelector("#music-player").style.setProperty("--player-artwork", `url("${artworkurl}")`);
+
+            player.style.setProperty(
+                "--player-artwork",
+                `url("${artworkurl}")`
+            );
+        }
+
+        else {
+            albumcover.onload = null;
+            albumcover.src = "/media/album.jpg";
+
+            player.style.setProperty(
+                "--player-artwork",
+                'url("/media/album.jpg")'
+            );
+
+            applyFallbackAccent();
         }
 
         songtitle.textContent = meta.common.title || song.name;
@@ -233,7 +290,7 @@ leftseek.addEventListener("click", function() {
 });
 
 volumeslider.addEventListener("input", function() {
-    audio.volume = volumeslider.value;
+    volumeGain.gain.value = Number(volumeslider.value);
 });
 
 audio.addEventListener("ended", function() {
@@ -241,6 +298,18 @@ audio.addEventListener("ended", function() {
     document.querySelector("#audio-player").pause();
     audio.currentTime = 0;
     console.log(audio.src);
+});
+
+repeatbutton.addEventListener("click", function() {
+    audio.loop = !audio.loop;
+
+    repeatbutton.classList.toggle("active", audio.loop);
+
+    repeatbutton.title = audio.loop
+        ? "Repeat One: On"
+        : "Repeat: Off";
+
+    console.log("Repeat:", audio.loop);
 });
 
 
