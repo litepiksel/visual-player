@@ -18,8 +18,23 @@ let currenttime = document.querySelector("#current-time");
 let duration = document.querySelector("#duration");
 let volumeslider = document.querySelector("#volume-slider");
 let repeatbutton = document.querySelector("#repeat");
-
 let player = document.querySelector("#music-player");
+let infotoggle = document.querySelector("#info-toggle");
+let playerwrapper = document.querySelector("#player-wrapper");
+let infotitle = document.querySelector("#info-title");
+let infoartist = document.querySelector("#info-artist");
+let infoalbum = document.querySelector("#info-album");
+let infoFilename = document.querySelector("#info-filename");
+let infoFileType = document.querySelector("#info-filetype");
+let infoLength = document.querySelector("#info-length");
+let infoSize = document.querySelector("#info-size");
+let infoBitrate = document.querySelector("#info-bitrate");
+let infoSampleRate = document.querySelector("#info-samplerate");
+let infoBitDepth = document.querySelector("#info-bitdepth");
+let infoGenre = document.querySelector("#info-genre");
+let infoRelease = document.querySelector("#info-release");
+let infoComments = document.querySelector("#info-comments");
+let playlisttoggle = document.querySelector("#playlist-toggle");
 
 
 let benergyMultiplier = 1;
@@ -96,7 +111,7 @@ function getAverage(data, start, end) {
 }
 
 function applyFallbackAccent() {
-    player.style.setProperty("--accent-color", "rgb(145, 145, 145)");
+    playerwrapper.style.setProperty("--accent-color", "rgb(145, 145, 145)");
 }
 
 function updateAccentColor() {
@@ -115,7 +130,7 @@ function updateAccentColor() {
 
         let accent = color.css();
 
-        player.style.setProperty("--accent-color", accent);
+        playerwrapper.style.setProperty("--accent-color", accent);
 
         console.log("Extracted accent color:", accent);
     }
@@ -143,6 +158,36 @@ async function loadSong(song) {
 
     try {
         let meta = await parseBlob(song);
+        let format = meta.format;
+        infoFileType.textContent = format.container
+            ? format.container.toUpperCase()
+            : song.name.split(".").pop().toUpperCase();
+        let common = meta.common;
+
+        infoFilename.textContent = song.name;
+        infoLength.textContent = format.duration
+            ? formatTime(format.duration)
+            : "Not available";
+
+        infoSize.textContent = formatFileSize(song.size);
+
+        infoBitrate.textContent = formatBitrate(format.bitrate);
+
+        infoSampleRate.textContent = format.sampleRate
+            ? format.sampleRate + " Hz"
+            : "Not available";
+
+        infoBitDepth.textContent = format.bitsPerSample
+            ? format.bitsPerSample + " bit"
+            : "Not available";
+
+        infoGenre.textContent = common.genre?.join(", ") || "Not available";
+
+        infoRelease.textContent =
+            common.date || common.year || "Not available";
+
+        infoComments.textContent =
+            common.comment?.join(", ") || "Not available";
         if (meta.common.picture && meta.common.picture.length > 0) {
             let picture = meta.common.picture[0];
 
@@ -182,7 +227,9 @@ async function loadSong(song) {
         songtitle.textContent = meta.common.title || song.name;
         songartist.textContent = meta.common.artist || "Unknown Artist";
         songalbum.textContent = meta.common.album || "Unknown Album";
-
+        infotitle.textContent = songtitle.textContent;
+        infoartist.textContent = songartist.textContent;
+        infoalbum.textContent = songalbum.textContent;
         console.log(meta.common);
     }
     catch (error) {
@@ -191,6 +238,10 @@ async function loadSong(song) {
         songtitle.textContent = song.name;
         songartist.textContent = "Unknown Artist";
         songalbum.textContent = "Unknown Album";
+
+        infotitle.textContent = songtitle.textContent;
+        infoartist.textContent = songartist.textContent;
+        infoalbum.textContent = songalbum.textContent;
     }
 
     
@@ -198,6 +249,23 @@ async function loadSong(song) {
     console.log(song);
     console.log(songurl);
 }
+
+function formatFileSize(bytes) {
+    if (!Number.isFinite(bytes)) return "Not available";
+
+    if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(2) + " KB";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function formatBitrate(bitrate) {
+    if (!Number.isFinite(bitrate)) return "Not available";
+    return Math.round(bitrate / 1000) + " kbps";
+}
+
+
 inputbutton.addEventListener("change", function() {
     let song = inputbutton.files[0];
     loadSong(song);
@@ -340,3 +408,11 @@ async function loadDefaultSong() {
 }
 
 loadDefaultSong();
+
+infotoggle.addEventListener("click", function() {
+    playerwrapper.classList.toggle("info-open");
+});
+
+playlisttoggle.addEventListener("click", function() {
+    playerwrapper.classList.toggle("playlist-open");
+});

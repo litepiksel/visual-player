@@ -10,11 +10,90 @@
 <body>
     <main id="container">
         <!-- Main Container -->
-        <div id="music-player">
+         <div id="player-wrapper">
+            <div id="playlist-card">
+                <div class="playlist-item-active">
+                    <span class="playlist-number">01</span>
+                    <div class="playlist-details">
+                        <p class="playlist-title">balright</p>
+                        <span class="playlist-artist">aribro31</span>
+                    </div>
+                </div>
+                <div class="playlist-item">
+                    <span class="playlist-number">02</span>
+                    <div class="playlist-details">
+                        <p class="playlist-title">balright2</p>
+                        <span class="playlist-artist">aribro32</span>
+                    </div>
+                </div>
+            </div>
+            <div id="info-card">
+                <div class="info-row">
+                    <span>File Name</span>
+                    <span id="info-filename">—</span>
+                </div>
+                <div class="info-row">
+                    <span>File Type</span>
+                    <span id="info-filetype">—</span>
+                </div>
+                <div class="info-row">
+                    <span>Duration</span>
+                    <span id="info-length">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>File Size</span>
+                    <span id="info-size">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Bit Rate</span>
+                    <span id="info-bitrate">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Sample Rate</span>
+                    <span id="info-samplerate">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Bit Depth</span>
+                    <span id="info-bitdepth">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Genre</span>
+                    <span id="info-genre">—</span>
+                </div>
+                <div class="info-row">
+                    <span>Title</span>
+                    <span id="info-title">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Artist</span>
+                    <span id="info-artist">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Album</span>
+                    <span id="info-album">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Release Date</span>
+                    <span id="info-release">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Comments</span>
+                    <span id="info-comments">—</span>
+                </div>
+            </div>
+            <div id="music-player">
             <div id="song-input">
                 <input type="file" accept="audio/*">
                 <p> Or Drag And Drop Here</p>
-
             </div>
             <div id="album-cover">
                 <img src="/media/album.jpg" alt="Album Cover">
@@ -32,9 +111,7 @@
             <h1 id="song-title">Song-Title</h1>
             <p id="song-artist">Artist</p>
             <p id="song-album">Album</p>
-
             <audio id="audio-player" src="media\Falling Slow.flac"></audio>
-            
             <div id="controls">
                 <button id="left">
                     <i class="fa-solid fa-backward"></i>
@@ -48,11 +125,18 @@
                 <button id="repeat" title="Repeat off">
                     <i class="fa-solid fa-repeat"></i>
                 </button>
+                <button id="info-toggle">
+                <i class="fa-solid fa-circle-info"></i>
+                </button>
+                <button id="playlist-toggle" title="Toggle playlist">
+                    <i class="fa-solid fa-list"></i>
+                </button>
+            </div>
             </div>
         </div>
     </main>
     <script type="module" src="app.js"></script>
 </body>
 </html>
-
                 
+

@@ -45,7 +45,7 @@ body {
     width:300px;
     height: 300px;
     border-radius: 10px;
-    box-shadow: 0px 0px 25px var(--accent-color, #888888);
+    box-shadow: 0px 0px 10px var(--accent-color, #888888);
 }
 
 #album-cover img {
@@ -344,4 +344,210 @@ body {
 
 #controls button.active i {
     color: var(--accent-color, #bdbdbd);
+}
+
+/* PLAYER WRAPPER */
+
+#player-wrapper {
+    width: min(900px, 100%);
+    margin: 100px auto;
+    position: relative;
+}
+
+/* Keep the main player in front */
+
+#music-player {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+}
+
+/* INFORMATION CARD */
+
+#info-card {
+    position: absolute;
+    width: 350px;
+    height: 90%;
+    top: 50%;
+    left: calc(50% + 200px);
+    transform: translateY(-50%) translateX(-100%);
+    z-index: 1;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    background: color-mix(in srgb, var(--accent-color, #888888) 20%, #202020);
+    color: white;
+
+    transition: transform 0.5s ease-in-out;
+
+    opacity:80%;
+}
+
+/* Slide the card out */
+
+#player-wrapper.info-open #info-card {
+    transform: translateY(-50%) translateX(0);
+}
+
+#info-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+    z-index: 3;
+}
+
+#info-card {
+    /* Keep your existing positioning, dimensions and background */
+    font-family: 'Open Sans', sans-serif;
+    color: white;
+    overflow-y: auto;
+    overflow:hidden
+}
+
+#info-card h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.info-row span:first-child {
+    font-size: 12px;
+    color: #aaaaaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.info-row span:first-child {
+    font-size: 12px;
+    color: #aaaaaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-row span:last-child {
+    font-size: 14px;
+    font-weight: 500;
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+#info-card {
+    padding-left: 75px;
+    padding-right: 25px;
+}
+#playlist-card {
+    position: absolute;
+    width: 350px;
+    height: 80%;
+    top: 50%;
+    right: calc(50% + 270px);
+
+    transform: translateY(-50%) translateX(100%);
+    transition: transform 1.2s ease-in-out;
+
+    z-index: 1;
+    padding: 25px;
+    border-radius: 20px;
+
+    background: color-mix(
+        in srgb,
+        var(--accent-color, #888888) 20%,
+        #202020
+    );
+
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+}
+
+#player-wrapper.playlist-open #playlist-card {
+    transform: translateY(-50%) translateX(0);
+}
+
+#playlist-card h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+#playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.playlist-number {
+    font-size: 13px;
+    color: #999999;
+}
+
+.playlist-details {
+    min-width: 0;
+}
+
+.playlist-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.playlist-artist {
+    display: block;
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 4px;
+}
+
+.playlist-item.active {
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 3px solid var(--accent-color, #888888);
+}
+
+#playlist-card {
+    transition: transform 1.2s ease-in-out;
+}
+
+
+#playlist-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.3s ease;
+}
+
+#playlist-toggle:hover {
+    color: var(--accent-color, #888888);
 }
